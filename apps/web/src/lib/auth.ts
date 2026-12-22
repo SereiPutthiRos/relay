@@ -1,5 +1,5 @@
 import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query';
-import type { LoginInput, SignupInput } from '../../../../packages/shared/src';
+import type { LoginInput, SignupInput } from '@relay/shared';
 import {api, ApiError} from './api';
 
 
@@ -9,7 +9,7 @@ export type Me = {
     workspaces: {id: string, name:string, slug:string; role: 'owner'|'member'|'viewer'}[];
 };
 
-const meKey = ['me'];
+export const meKey = ['me'];
 
 export function useMe() {
     return useQuery({

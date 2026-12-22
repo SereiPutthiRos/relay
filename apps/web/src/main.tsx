@@ -8,6 +8,7 @@ import { RequireAuth } from './routes/RequireAuth.tsx';
 import { SignIn } from './routes/SignIn.tsx';
 import { Signup } from './routes/Singup.tsx';
 import { Home } from './routes/Home.tsx';
+import { Board } from './routes/Board.tsx';
 import './index.css';
 
 
@@ -18,7 +19,7 @@ const router = createBrowserRouter([
     element: <RequireAuth/>,
     children: [
       {path:'/', element: <Home/>},
-      //boreds id and element board
+      {path: '/boards/:id', element: <Board />}
     ],
   },
   {path: '*', element: <Navigate to="/" replace/>},
